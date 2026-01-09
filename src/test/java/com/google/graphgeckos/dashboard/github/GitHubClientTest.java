@@ -161,7 +161,7 @@ public class GitHubClientTest {
    */
   @Test
   public void validResponseCausesUpdateCallToRepositoryWithValidArgument() {
-    client.setUrl(baseUrl + VALID_GITHUB_URL);
+    client.setUrl(baseUrl + "/" + VALID_GITHUB_URL);
     client.run(DELAY_ONE_SECOND);
 
     // Wait to check if the datastoreRepository::createRevisionEntry was called
@@ -177,7 +177,7 @@ public class GitHubClientTest {
    */
   @Test
   public void serverErrorDoesNotCauseToRepository() throws Exception {
-    client.setUrl(baseUrl + NOT_FOUND_GITHUB_URL);
+    client.setUrl(baseUrl + "/" + NOT_FOUND_GITHUB_URL);
     client.run(DELAY_ONE_SECOND);
     long delay = secondsToMillis(DELAY_ONE_SECOND) * 3;
     Mockito.verify(datastoreRepository, Mockito.after(delay).never())
@@ -190,7 +190,7 @@ public class GitHubClientTest {
    */
   @Test
   public void emptyJsonResponseDoesNotCauseCallToRepository() throws Exception {
-    client.setUrl(baseUrl + EMPTY_JSON_GITHUB_URL);
+    client.setUrl(baseUrl + "/" + EMPTY_JSON_GITHUB_URL);
     client.run(DELAY_ONE_SECOND);
     long delay = secondsToMillis(DELAY_ONE_SECOND) * 3;
     Mockito.verify(datastoreRepository, Mockito.after(delay).never())

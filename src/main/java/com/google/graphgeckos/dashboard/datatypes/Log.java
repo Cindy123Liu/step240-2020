@@ -14,8 +14,8 @@
 
 package com.google.graphgeckos.dashboard.datatypes;
 
-import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
-import org.springframework.cloud.gcp.data.datastore.core.mapping.Field;
+import com.google.cloud.spring.data.datastore.core.mapping.Entity;
+import com.google.cloud.spring.data.datastore.core.mapping.Field;
 
 /** Contains the log information from a single compilation stage from a given build bot. */
 @Entity(name = "buildLog")
