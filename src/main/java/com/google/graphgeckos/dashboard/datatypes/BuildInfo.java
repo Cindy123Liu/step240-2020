@@ -17,9 +17,9 @@ package com.google.graphgeckos.dashboard.datatypes;
 import com.google.cloud.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
-import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
-import org.springframework.cloud.gcp.data.datastore.core.mapping.Field;
-import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
+import com.google.cloud.spring.data.datastore.core.mapping.Entity;
+import com.google.cloud.spring.data.datastore.core.mapping.Field;
+import com.google.cloud.spring.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
 import org.springframework.lang.NonNull;
 
@@ -100,6 +100,11 @@ public class BuildInfo {
 
   /** Adds a new builder to the builder list and recomputes the revision status. */
   public void addBuilder(@NonNull BuildBotData update) {
+    if (builders == null) {
+      builders = new ArrayList<>();
+    } else if (!(builders instanceof ArrayList)) {
+      builders = new ArrayList<>(builders);
+    }
     builders.add(update);
 
     reanalyseStatus();
